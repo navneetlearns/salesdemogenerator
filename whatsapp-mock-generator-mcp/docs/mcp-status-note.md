@@ -11,7 +11,9 @@ from 2026-08-13 until then.
 
 ## What runs where
 
-| | Laptop (WSL, fallback) | AWS Lightsail (primary, always-on) |
+The AWS column below is a historical record — the instance was deleted 2026-11-07. Only the laptop / Tailscale-funnel fallback still exists.
+
+| | Laptop (WSL, fallback) | AWS Lightsail (historical — deleted 2026-11-07) |
 |---|---|---|
 | Service | systemd USER unit `journey-builder-mcp` | systemd unit `journey-builder-mcp` (system) |
 | Endpoint | http://localhost:7891/mcp · funnel: https://laptop-ksfr7jf4.tail45ff54.ts.net/mcp | **https://100.31.120.181.sslip.io/mcp** |
@@ -100,7 +102,9 @@ sudo caddy validate --config /etc/caddy/Caddyfile
   "Nov 11 2026" never match; use `openssl x509 -checkend` instead.
 - Stopped Lightsail instances still bill — to pause, snapshot then delete.
 
-## Teardown (if ever needed)
+## Teardown (executed 2026-11-07)
+
+The instance was deleted on 2026-11-07. These steps are kept for a future reprovision.
 
 1. `aws lightsail delete-instance --instance-name journey-builder-mcp`
    (or snapshot first for a clean re-provision).
