@@ -1,7 +1,13 @@
 # journey-builder-mcp — DEPLOYMENT RECORD & OPS RUNBOOK (AWS Lightsail)
 
-Status: DEPLOYED & LIVE — 2026-08-13. Supersedes the pre-deployment handoff
-note (same file, 13 Aug 2026): the move to AWS is done.
+> **DECOMMISSIONED 2026-11-07.** The Lightsail instance `journey-builder-mcp`
+> (100.31.120.181) was deleted. The cloud endpoint and every service on it are
+> gone. The server-side `sellerhub-projects/` tree is archived at
+> `~/AgentWork/_archive/lightsail-journey-builder-2026-11-07/sellerhub-projects.tar.gz`;
+> the guidegen data volume is in the same folder. The laptop/systemd fallback is unchanged.
+
+Status: DECOMMISSIONED 2026-11-07 — the instance was deleted. It was DEPLOYED & LIVE
+from 2026-08-13 until then.
 
 ## What runs where
 

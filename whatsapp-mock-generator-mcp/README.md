@@ -1,5 +1,9 @@
 # journey-builder-mcp
 
+> **Cloud deployment decommissioned 2026-11-07.** The Lightsail instance was deleted.
+> The hosted `https://100.31.120.181.sslip.io/mcp` endpoint is gone. Run locally or use
+> the laptop Tailscale funnel; redeploy with `docs/mcp-status-note.md`.
+
 MCP server for building ZoTok WhatsApp mock demo journeys. Gives OpenCode (or any MCP client) 5 tools to scaffold, brand-swap, verify, and serve WhatsApp demo journeys mid-conversation.
 
 ## Project goal
@@ -107,13 +111,10 @@ You should see the 5 journey-builder tools listed. If not, see [Troubleshooting]
 
 Instead of running the server yourself, you can point OpenCode at a hosted instance. Only the host needs the repo + server running; everyone else just adds a remote config with an auth token.
 
-> **Hosted instance (deployed 2026-08-13):** the primary hosted endpoint is now an
-> always-on AWS Lightsail VM — `https://100.31.120.181.sslip.io/mcp` (Caddy +
-> Let's Encrypt TLS in front; port 7891 is closed to the internet, all traffic
-> goes through HTTPS). The laptop Tailscale funnel
-> (`https://laptop-ksfr7jf4.tail45ff54.ts.net/mcp`) is kept as a fallback and
-> only works while the laptop is on. Full deployment record + ops runbook:
-> `docs/mcp-status-note.md`.
+> **Hosted instance decommissioned 2026-11-07.** The AWS Lightsail VM that served
+> `https://100.31.120.181.sslip.io/mcp` was deleted. Use the laptop Tailscale funnel
+> (`https://laptop-ksfr7jf4.tail45ff54.ts.net/mcp`, only while the laptop is on), run
+> the server locally, or redeploy from `docs/mcp-status-note.md`.
 
 ### Quick start (recommended — ONE command)
 
@@ -155,8 +156,8 @@ to your OpenCode global rules file:
 }
 ```
 
-Replace `<host>` with the hosted URL (e.g. `https://100.31.120.181.sslip.io` for the
-AWS deployment, or `https://<machine>.<tailnet>.ts.net` for the laptop funnel fallback)
+Replace `<host>` with the hosted URL (`https://<machine>.<tailnet>.ts.net` for the
+laptop funnel fallback; the old AWS deployment is gone)
 and `<SHARED_TOKEN>` with the token the host gives you.
 
 ### 3. Smoke-test with curl (no OpenCode needed)
@@ -257,9 +258,8 @@ Build flow (MANDATORY — this is the product):
 `build_journey` and `serve_journey` return preview URLs that need **no auth** —
 safe for browser/webview preview (browsers can't send Authorization headers).
 `localUrl` (`http://localhost:7891/preview/<project-id>/`) works on the host;
-`publicUrl` works anywhere — on the AWS deployment it is
-`https://100.31.120.181.sslip.io/preview/<project-id>/` and is up 24/7; on the
-laptop-funnel fallback it works only while the laptop is on. The built project is
+`publicUrl` works anywhere — on the laptop-funnel fallback it works only while the
+laptop is on; the old AWS deployment is gone. The built project is
 registered automatically, so the preview URL works immediately after a build —
 no separate `serve_journey` call needed. Preview serves only registered projects
 (`/preview/<project-id>/`), path traversal is rejected.
