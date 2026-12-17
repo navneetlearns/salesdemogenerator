@@ -20,8 +20,31 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$dir      = Join-Path $env:USERPROFILE ".config\opencode"
-$cfgPath  = Join-Path $dir "opencode.jsonc"
+# Locate the OpenCode config dir — do NOT assume %USERPROFILE%\.config.
+# OpenCode resolves it as: OPENCODE_CONFIG (explicit file) > XDG_CONFIG_HOME/opencode > ~/.config/opencode.
+if ($env:OPENCODE_CONFIG) {
+  $cfgPath  = $env:OPENCODE_CONFIG
+  $dir      = Split-Path $cfgPath -Parent
+} else {
+  if ($env:XDG_CONFIG_HOME) {
+    $dir = Join-Path $env:XDG_CONFIG_HOME "opencode"
+  } else {
+    $dir = Join-Path $env:USERPROFILE ".config\opencode"
+  }
+  $cfgPath = Join-Path $dir "opencode.jsonc"
+  # Defensive: if a config exists at a known alternate location, follow it.
+  $alts = @()
+  if ($env:APPDATA)      { $alts += Join-Path $env:APPDATA "opencode\opencode.jsonc" }
+  if ($env:LOCALAPPDATA) { $alts += Join-Path $env:LOCALAPPDATA "opencode\opencode.jsonc" }
+  foreach ($alt in $alts) {
+    if ((Test-Path $alt) -and -not (Test-Path $cfgPath)) {
+      Write-Host "[i] found existing config at $alt — using that location" -ForegroundColor Yellow
+      $cfgPath = $alt
+      $dir = Split-Path $alt -Parent
+      break
+    }
+  }
+}
 $rulesPath = Join-Path $dir "AGENTS.md"
 $mcpUrl   = "https://100.31.120.181.sslip.io/mcp"
 $rulesUrl = "https://raw.githubusercontent.com/navneetlearns/salesdemogenerator/master/AGENTS.md"
